@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "REBISI \u2014 Learn Rebisi. Preserve the culture.",
+  "short_name": "REBISI",
+  "description": "A community-powered Rebisi Ikwerre language learning app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf4e8",
+  "theme_color": "#743d2b",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

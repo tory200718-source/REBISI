@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#743d2b">
+  <meta name="description" content="Learn Rebisi. Preserve the culture.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>REBISI — Learn Rebisi. Preserve the culture.</title>
+  <style>
+    :root{--clay:#743d2b;--clay2:#92583d;--cream:#fbf4e8;--paper:#fffaf2;--gold:#d8b77b;--ink:#38251e;--muted:#806d60;--line:#eadbc8;--green:#355b45}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{background:var(--clay);color:#fff6e8;padding:calc(18px + env(safe-area-inset-top)) 20px 24px;border-bottom:5px solid var(--gold)}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--clay);display:grid;place-items:center;font-weight:900;font-size:20px}
+    h1{font-size:25px;letter-spacing:2px;margin:0} .tag{font-size:12px;color:#f2dfc6;margin-top:3px}
+    .hero{margin-top:24px}.hero h2{font-size:26px;margin:0 0 7px}.hero p{margin:0;color:#f0dfcc;font-size:14px;line-height:1.5}
+    main{max-width:720px;margin:auto;padding:18px 16px 100px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+    .eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--clay2);font-weight:800}.welcome h2{font-size:21px;margin:4px 0}
+    .pill{border:1px solid var(--line);background:#f3e5d1;padding:7px 10px;border-radius:99px;font-size:11px;color:var(--clay);font-weight:700}
+    .progress{background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:18px;margin:14px 0 22px}
+    .progress-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}.bar{height:8px;background:#eadbc8;border-radius:99px;margin-top:11px;overflow:hidden}.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+    .section-title{font-size:17px;margin:20px 0 10px}
+    .lesson{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);padding:13px;border-radius:16px;margin:9px 0}
+    .lesson-icon{height:42px;width:42px;flex:0 0 42px;background:#f2e4d1;color:var(--clay);border-radius:12px;display:grid;place-items:center;font-size:20px}
+    .lesson-copy{flex:1}.lesson-copy strong{font-size:14px}.lesson-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    button{font:inherit;cursor:pointer}.open{border:1px solid var(--line);background:#fff;color:var(--clay);font-size:12px;font-weight:750;border-radius:10px;padding:9px 11px}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:12px}
+    .panel h3{margin:0 0 8px;color:var(--clay);font-size:19px}.panel p{font-size:13px;line-height:1.6;color:var(--muted)}
+    .notice{background:#f5ead9;border-left:4px solid var(--gold);padding:12px;border-radius:10px;font-size:12px;line-height:1.5}
+    .tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,250,242,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
+    .tab{background:none;border:0;color:#8c796b;font-size:11px;padding:5px 12px;border-radius:10px}.tab.active{background:#f1e3d0;color:var(--clay);font-weight:800}
+    .hidden{display:none!important}.back{background:none;border:0;color:var(--clay);font-weight:800;padding:8px 0}
+    .word-card{background:#f5ead9;padding:15px;border-radius:14px;margin:10px 0}.word-card strong{display:block;color:var(--clay);font-size:17px}.word-card span{font-size:12px;color:var(--muted)}
+    footer{text-align:center;color:#988575;font-size:10px;padding:15px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">R</div><div><h1>REBISI</h1><div class="tag">LEARN REBISI. PRESERVE THE CULTURE.</div></div></div>
+  <div class="hero"><h2>Your language. Your heritage.</h2><p>A community-powered place to learn, practise and preserve Rebisi Ikwerre.</p></div>
+</header>
+<main>
+  <section id="home">
+    <div class="welcome"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>Welcome, learner!</h2></div><span class="pill">Beginner path</span></div>
+    <div class="progress"><div class="progress-top"><span>Lesson progress</span><span id="progressText">0 / 6</span></div><div class="bar"><div class="fill" id="progressFill"></div></div></div>
+    <h3 class="section-title">Start learning</h3>
+    <div id="lessonList"></div>
+    <div class="notice">Language note: lesson vocabulary is being prepared with a fluent Rebisi speaker. We will not label unverified Igbo or other varieties as Rebisi.</div>
+  </section>
+  <section id="lessonView" class="hidden">
+    <button class="back" id="backBtn">← All lessons</button>
+    <div class="panel"><div class="eyebrow">REBISI LEARNING PATH</div><h3 id="lessonTitle"></h3><p id="lessonDescription"></p><div class="notice">This lesson is a content placeholder. Authentic Rebisi words, meanings, pronunciation and recordings will be added after native-speaker verification.</div></div>
+    <button class="open" id="completeBtn" style="margin-top:14px">Mark lesson complete</button>
+  </section>
+  <section id="practice" class="hidden">
+    <div class="eyebrow">SPEAK WITH CONFIDENCE</div><h2>Practice room</h2>
+    <div class="panel"><h3>Listen and repeat</h3><p>Native-speaker recordings will live here, with a replay button and pronunciation notes.</p></div>
+    <div class="panel"><h3>Conversation practice</h3><p>Practise greetings, introductions and everyday situations using verified Rebisi phrases.</p></div>
+    <div class="panel"><h3>Flashcards</h3><p>Review Rebisi words, English meanings and example sentences.</p></div>
+  </section>
+  <section id="culture" class="hidden">
+    <div class="eyebrow">LANGUAGE • PEOPLE • HERITAGE</div><h2>Our heritage</h2>
+    <div class="panel"><h3>Rebisi identity</h3><p>Learn about Rebisi people, community history and cultural identity in Port Harcourt.</p></div>
+    <div class="panel"><h3>Traditions and customs</h3><p>Explore greetings, food, ceremonies, family life and customs with community contributions.</p></div>
+    <div class="panel"><h3>Community dictionary</h3><p>Native speakers can contribute words, meanings, example sentences and audio recordings.</p></div>
+  </section>
+  <section id="profile" class="hidden">
+    <div class="eyebrow">YOUR REBISI JOURNEY</div><h2>My progress</h2>
+    <div class="progress"><div class="progress-top"><span>Completed lessons</span><span id="profileProgress">0 / 6</span></div></div>
+    <p style="color:var(--muted);font-size:13px">Your progress is saved on this device.</p>
+    <button class="open" id="resetBtn">Reset my progress</button>
+  </section>
+  <footer>REBISI • A community-powered language project</footer>
+</main>
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-tab="home">⌂ Learn</button><button class="tab" data-tab="practice">◉ Practice</button><button class="tab" data-tab="culture">✿ Culture</button><button class="tab" data-tab="profile">◎ Progress</button>
+</nav>
+<script>
+const lessons=[
+ ["Sounds & Alphabet","Explore Rebisi sounds, letters and pronunciation.","Aa"],
+ ["Greetings","Learn how people greet one another.","✦"],
+ ["Introducing Yourself","Names, introductions and meeting people.","☺"],
+ ["Numbers & Counting","Learn to count and use numbers.","№"],
+ ["Everyday Conversations","Useful expressions for daily life.","↔"],
+ ["Family & Culture","Family words and cultural vocabulary.","⌂"]
+];
+let completed=JSON.parse(localStorage.getItem("rebisiCompleted")||"[]");
+let current="";
+const list=document.getElementById("lessonList");
+function renderLessons(){
+ list.innerHTML="";
+ lessons.forEach((l,i)=>{
+  const row=document.createElement("div");row.className="lesson";
+  row.innerHTML=`<div class="lesson-icon">${l[2]}</div><div class="lesson-copy"><strong>${i+1}. ${l[0]}</strong><small>${l[1]}</small></div><button class="open">Open</button>`;
+  row.querySelector("button").addEventListener("click",()=>openLesson(l[0],l[1]));
+  list.appendChild(row);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const n=completed.length;document.getElementById("progressText").textContent=`${n} / 6`;
+ document.getElementById("profileProgress").textContent=`${n} / 6`;
+ document.getElementById("progressFill").style.width=(n/6*100)+"%";
+}
+function showSection(id){
+ ["home","lessonView","practice","culture","profile"].forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+}
+function openLesson(name,description){
+ current=name;document.getElementById("lessonTitle").textContent=name;
+ document.getElementById("lessonDescription").textContent=description;
+ document.getElementById("completeBtn").textContent=completed.includes(name)?"Completed ✓":"Mark lesson complete";
+ showSection("lessonView");
+}
+document.getElementById("backBtn").onclick=()=>showSection("home");
+document.getElementById("completeBtn").onclick=()=>{
+ if(!completed.includes(current)){completed.push(current);localStorage.setItem("rebisiCompleted",JSON.stringify(completed));}
+ updateProgress();document.getElementById("completeBtn").textContent="Completed ✓";
+};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showSection(b.dataset.tab));
+document.getElementById("resetBtn").onclick=()=>{
+ if(confirm("Reset all saved lesson progress on this device?")){completed=[];localStorage.setItem("rebisiCompleted","[]");updateProgress();}
+};
+renderLessons();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
