@@ -1,166 +1,86 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#743d2b">
-  <meta name="description" content="Learn Rebisi. Preserve the culture.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <title>REBISI — Learn Rebisi. Preserve the culture.</title>
-  <style>
-    :root{--clay:#743d2b;--clay2:#92583d;--cream:#fbf4e8;--paper:#fffaf2;--gold:#d8b77b;--ink:#38251e;--muted:#806d60;--line:#eadbc8;--green:#355b45}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    header{background:var(--clay);color:#fff6e8;padding:calc(18px + env(safe-area-inset-top)) 20px 24px;border-bottom:5px solid var(--gold)}
-    .brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--clay);display:grid;place-items:center;font-weight:900;font-size:20px}
-    h1{font-size:25px;letter-spacing:2px;margin:0}.tag{font-size:12px;color:#f2dfc6;margin-top:3px}
-    .hero{margin-top:22px}.hero h2{font-size:25px;margin:0 0 7px}.hero p{margin:0;color:#f0dfcc;font-size:14px;line-height:1.5}
-    main{max-width:720px;margin:auto;padding:18px 16px 100px}
-    .welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-    .eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--clay2);font-weight:800}
-    .welcome h2{font-size:21px;margin:4px 0}.pill{border:1px solid var(--line);background:#f3e5d1;padding:7px 10px;border-radius:99px;font-size:11px;color:var(--clay);font-weight:700;white-space:nowrap}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-    .stat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center}
-    .stat-icon{font-size:20px}.stat-number{font-size:18px;font-weight:900;color:var(--clay);margin-top:3px}.stat-label{font-size:10px;color:var(--muted);font-weight:700;margin-top:2px}
-    .progress{background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:18px;margin:14px 0 22px}
-    .progress-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
-    .bar{height:8px;background:#eadbc8;border-radius:99px;margin-top:11px;overflow:hidden}.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
-    .section-title{font-size:17px;margin:20px 0 10px}
-    .path{position:relative;padding:5px 0 8px}
-    .path:before{content:"";position:absolute;left:34px;top:30px;bottom:35px;width:5px;border-radius:8px;background:#e8d8c3}
-    .lesson{position:relative;display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);padding:13px;border-radius:17px;margin:10px 0;box-shadow:0 2px 0 rgba(80,45,28,.04)}
-    .lesson-icon{height:44px;width:44px;flex:0 0 44px;background:#f2e4d1;color:var(--clay);border:2px solid #e7d4b8;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:900;z-index:1}
-    .lesson-copy{flex:1}.lesson-copy strong{font-size:14px}.lesson-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.4}
-    button{font:inherit;cursor:pointer}.open{border:0;background:var(--green);color:white;font-size:12px;font-weight:800;border-radius:11px;padding:10px 13px}
-    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:12px}
-    .panel h3{margin:0 0 8px;color:var(--clay);font-size:19px}.panel p{font-size:13px;line-height:1.6;color:var(--muted)}
-    .notice{background:#f5ead9;border-left:4px solid var(--gold);padding:12px;border-radius:10px;font-size:12px;line-height:1.5}
-    .tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,250,242,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
-    .tab{background:none;border:0;color:#8c796b;font-size:11px;padding:7px 12px;border-radius:10px}.tab.active{background:#f1e3d0;color:var(--clay);font-weight:800}
-    .hidden{display:none!important}.back{background:none;border:0;color:var(--clay);font-weight:800;padding:8px 0}
-    footer{text-align:center;color:#988575;font-size:10px;padding:15px}
-    .streak-note{font-size:11px;color:var(--muted);margin-top:8px}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#743d2b"><meta name="description" content="Learn Rebisi. Preserve the culture.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>REBISI — Learn Rebisi. Preserve the culture.</title>
+<style>
+:root{--clay:#743d2b;--clay2:#92583d;--cream:#fbf4e8;--paper:#fffaf2;--gold:#d8b77b;--ink:#38251e;--muted:#806d60;--line:#eadbc8;--green:#355b45;--red:#a9473d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--clay);color:#fff6e8;padding:calc(18px + env(safe-area-inset-top)) 20px 24px;border-bottom:5px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--clay);display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:25px;letter-spacing:2px;margin:0}.tag{font-size:12px;color:#f2dfc6;margin-top:3px}.hero{margin-top:22px}.hero h2{font-size:25px;margin:0 0 7px}.hero p{margin:0;color:#f0dfcc;font-size:14px;line-height:1.5}
+main{max-width:720px;margin:auto;padding:18px 16px 100px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--clay2);font-weight:800}.welcome h2{font-size:21px;margin:4px 0}.pill{border:1px solid var(--line);background:#f3e5d1;padding:7px 10px;border-radius:99px;font-size:11px;color:var(--clay);font-weight:700;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center}
+.stat-icon{font-size:20px}.stat-number{font-size:18px;font-weight:900;color:var(--clay);margin-top:3px}.stat-label{font-size:10px;color:var(--muted);font-weight:700;margin-top:2px}
+.progress{background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:18px;margin:14px 0 22px}.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.bar{height:8px;background:#eadbc8;border-radius:99px;margin-top:11px;overflow:hidden}.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.section-title{font-size:17px;margin:20px 0 10px}.path{position:relative;padding:5px 0 8px}.path:before{content:"";position:absolute;left:34px;top:30px;bottom:35px;width:5px;border-radius:8px;background:#e8d8c3}
+.lesson{position:relative;display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);padding:13px;border-radius:17px;margin:10px 0;box-shadow:0 2px 0 rgba(80,45,28,.04)}
+.lesson-icon{height:44px;width:44px;flex:0 0 44px;background:#f2e4d1;color:var(--clay);border:2px solid #e7d4b8;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:900;z-index:1}
+.lesson-copy{flex:1}.lesson-copy strong{font-size:14px}.lesson-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.4}
+button{font:inherit;cursor:pointer}.open{border:0;background:var(--green);color:white;font-size:12px;font-weight:800;border-radius:11px;padding:10px 13px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:12px}.panel h3{margin:0 0 8px;color:var(--clay);font-size:19px}.panel p{font-size:13px;line-height:1.6;color:var(--muted)}
+.notice{background:#f5ead9;border-left:4px solid var(--gold);padding:12px;border-radius:10px;font-size:12px;line-height:1.5}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,250,242,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.tab{background:none;border:0;color:#8c796b;font-size:11px;padding:7px 12px;border-radius:10px}.tab.active{background:#f1e3d0;color:var(--clay);font-weight:800}
+.hidden{display:none!important}.back{background:none;border:0;color:var(--clay);font-weight:800;padding:8px 0}footer{text-align:center;color:#988575;font-size:10px;padding:15px}
+.quiz-option{display:block;width:100%;text-align:left;background:#fffaf2;border:2px solid var(--line);border-radius:13px;padding:14px;margin:9px 0;color:var(--ink);font-weight:700}
+.quiz-option:disabled{opacity:1}.quiz-option.correct{border-color:var(--green);background:#eaf2eb}.quiz-option.wrong{border-color:var(--red);background:#f8e9e5}
+.feedback{padding:12px;border-radius:12px;margin-top:12px;font-size:13px;font-weight:700}.feedback.good{background:#eaf2eb;color:var(--green)}.feedback.bad{background:#f8e9e5;color:var(--red)}
+.quiz-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted)}.quiz-progress{height:7px;background:#eadbc8;border-radius:20px;margin:10px 0 18px;overflow:hidden}.quiz-progress div{height:100%;width:0;background:var(--gold)}
+</style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="mark">R</div><div><h1>REBISI</h1><div class="tag">LEARN REBISI. PRESERVE THE CULTURE.</div></div></div>
-  <div class="hero"><h2>Your language. Your heritage.</h2><p>A fun, community-powered journey into Rebisi Ikwerre.</p></div>
-</header>
+<header><div class="brand"><div class="mark">R</div><div><h1>REBISI</h1><div class="tag">LEARN REBISI. PRESERVE THE CULTURE.</div></div></div><div class="hero"><h2>Your language. Your heritage.</h2><p>A fun, community-powered journey into Rebisi Ikwerre.</p></div></header>
 <main>
-  <section id="home">
-    <div class="welcome"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>Welcome, learner!</h2></div><span class="pill">Beginner path</span></div>
-    <div class="stats">
-      <div class="stat"><div class="stat-icon">⚡</div><div class="stat-number" id="xpCount">0</div><div class="stat-label">TOTAL XP</div></div>
-      <div class="stat"><div class="stat-icon">❤️</div><div class="stat-number" id="heartCount">5</div><div class="stat-label">HEARTS</div></div>
-      <div class="stat"><div class="stat-icon">🔥</div><div class="stat-number" id="streakCount">0</div><div class="stat-label">DAY STREAK</div></div>
-    </div>
-    <div class="progress">
-      <div class="progress-top"><span>Learning progress</span><span id="progressText">0 / 6</span></div>
-      <div class="bar"><div class="fill" id="progressFill"></div></div>
-      <div class="streak-note">Complete lessons to earn XP and build your learning streak.</div>
-    </div>
-    <h3 class="section-title">Your learning path</h3>
-    <div id="lessonList" class="path"></div>
-    <div class="notice">Language note: lesson vocabulary is being prepared with a fluent Rebisi speaker. We will not label unverified Igbo or other varieties as Rebisi.</div>
-  </section>
-  <section id="lessonView" class="hidden">
-    <button class="back" id="backBtn">← Learning path</button>
-    <div class="panel"><div class="eyebrow">REBISI LEARNING PATH</div><h3 id="lessonTitle"></h3><p id="lessonDescription"></p><div class="notice">This lesson is currently a preview. Authentic Rebisi words, meanings, pronunciation and recordings will be added after native-speaker verification.</div></div>
-    <button class="open" id="completeBtn" style="margin-top:14px">Complete lesson · +10 XP</button>
-  </section>
-  <section id="practice" class="hidden">
-    <div class="eyebrow">SPEAK WITH CONFIDENCE</div><h2>Practice room</h2>
-    <div class="panel"><h3>Listen and repeat</h3><p>Native-speaker recordings will live here, with a replay button and pronunciation notes.</p></div>
-    <div class="panel"><h3>Quick quiz</h3><p>Short multiple-choice and matching games will help you remember what you learn. Quiz questions will use verified Rebisi content.</p></div>
-    <div class="panel"><h3>Flashcards</h3><p>Review Rebisi words, English meanings and example sentences.</p></div>
-  </section>
-  <section id="culture" class="hidden">
-    <div class="eyebrow">LANGUAGE • PEOPLE • HERITAGE</div><h2>Our heritage</h2>
-    <div class="panel"><h3>Rebisi identity</h3><p>Learn about Rebisi people, community history and cultural identity in Port Harcourt.</p></div>
-    <div class="panel"><h3>Traditions and customs</h3><p>Explore greetings, food, ceremonies, family life and customs with community contributions.</p></div>
-    <div class="panel"><h3>Community dictionary</h3><p>Native speakers can contribute words, meanings, example sentences and audio recordings.</p></div>
-  </section>
-  <section id="profile" class="hidden">
-    <div class="eyebrow">YOUR REBISI JOURNEY</div><h2>My progress</h2>
-    <div class="progress"><div class="progress-top"><span>Completed lessons</span><span id="profileProgress">0 / 6</span></div></div>
-    <div class="panel"><h3 id="profileXP">0 XP earned</h3><p>Your learning progress is saved on this device.</p></div>
-    <button class="open" id="resetBtn">Reset my progress</button>
-  </section>
-  <footer>REBISI • A community-powered language project</footer>
+<section id="home">
+<div class="welcome"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>Welcome, learner!</h2></div><span class="pill">Beginner path</span></div>
+<div class="stats"><div class="stat"><div class="stat-icon">⚡</div><div class="stat-number" id="xpCount">0</div><div class="stat-label">TOTAL XP</div></div><div class="stat"><div class="stat-icon">❤️</div><div class="stat-number" id="heartCount">5</div><div class="stat-label">HEARTS</div></div><div class="stat"><div class="stat-icon">🔥</div><div class="stat-number" id="streakCount">0</div><div class="stat-label">DAY STREAK</div></div></div>
+<div class="progress"><div class="progress-top"><span>Learning progress</span><span id="progressText">0 / 6</span></div><div class="bar"><div class="fill" id="progressFill"></div></div><div style="font-size:11px;color:var(--muted);margin-top:8px">Complete lessons to earn XP and build your learning streak.</div></div>
+<h3 class="section-title">Your learning path</h3><div id="lessonList" class="path"></div>
+<div class="notice">Language note: lesson vocabulary is being prepared with a fluent Rebisi speaker. We will not label unverified words from another variety as Rebisi.</div>
+</section>
+<section id="lessonView" class="hidden"><button class="back" id="backBtn">← Learning path</button><div class="panel"><div class="eyebrow">REBISI LEARNING PATH</div><h3 id="lessonTitle"></h3><p id="lessonDescription"></p><div class="notice">This lesson is currently a preview. Authentic Rebisi words, meanings, pronunciation and recordings will be added after native-speaker verification.</div></div><button class="open" id="completeBtn" style="margin-top:14px">Complete lesson · +10 XP</button></section>
+<section id="practice" class="hidden">
+<div class="eyebrow">SPEAK WITH CONFIDENCE</div><h2>Practice room</h2>
+<div class="panel"><h3>Quick quiz</h3><p>Try a short multiple-choice demo. These are sample questions to test the game only—not Rebisi vocabulary.</p><button class="open" id="startQuiz">Start demo quiz</button></div>
+<div class="panel"><h3>Listen and repeat</h3><p>Native-speaker recordings and pronunciation notes will be added here.</p></div>
+<div class="panel"><h3>Flashcards</h3><p>Review Rebisi words, English meanings and example sentences after the language content has been verified.</p></div>
+</section>
+<section id="quiz" class="hidden"><button class="back" id="exitQuiz">← Practice room</button><div class="panel"><div class="quiz-head"><span id="questionNumber">QUESTION 1 OF 5</span><span>❤️ <span id="quizHearts">5</span></span></div><div class="quiz-progress"><div id="quizBar"></div></div><div class="eyebrow">DEMO QUESTION</div><h3 id="questionText">Choose the sample answer.</h3><div id="options"></div><div id="feedback" class="hidden"></div><button class="open hidden" id="nextQuestion" style="margin-top:12px">Continue</button></div></section>
+<section id="culture" class="hidden"><div class="eyebrow">LANGUAGE • PEOPLE • HERITAGE</div><h2>Our heritage</h2><div class="panel"><h3>Rebisi identity</h3><p>Learn about Rebisi people, community history and cultural identity in Port Harcourt.</p></div><div class="panel"><h3>Traditions and customs</h3><p>Explore greetings, food, ceremonies, family life and customs with community contributions.</p></div><div class="panel"><h3>Community dictionary</h3><p>Native speakers can contribute words, meanings, example sentences and audio recordings.</p></div></section>
+<section id="profile" class="hidden"><div class="eyebrow">YOUR REBISI JOURNEY</div><h2>My progress</h2><div class="progress"><div class="progress-top"><span>Completed lessons</span><span id="profileProgress">0 / 6</span></div></div><div class="panel"><h3 id="profileXP">0 XP earned</h3><p>Your learning progress is saved on this device.</p></div><button class="open" id="resetBtn">Reset my progress</button></section>
+<footer>REBISI • A community-powered language project</footer>
 </main>
-<nav class="tabs" aria-label="Main navigation">
-  <button class="tab active" data-tab="home">⌂ Learn</button><button class="tab" data-tab="practice">◉ Practice</button><button class="tab" data-tab="culture">✿ Culture</button><button class="tab" data-tab="profile">◎ Progress</button>
-</nav>
+<nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="home">⌂ Learn</button><button class="tab" data-tab="practice">◉ Practice</button><button class="tab" data-tab="culture">✿ Culture</button><button class="tab" data-tab="profile">◎ Progress</button></nav>
 <script>
-const lessons=[
- ["Sounds & Alphabet","Explore Rebisi sounds, letters and pronunciation.","Aa"],
- ["Greetings","Learn how people greet one another.","✦"],
- ["Introducing Yourself","Names, introductions and meeting people.","☺"],
- ["Numbers & Counting","Learn to count and use numbers.","№"],
- ["Everyday Conversations","Useful expressions for daily life.","↔"],
- ["Family & Culture","Family words and cultural vocabulary.","⌂"]
+const lessons=[["Sounds & Alphabet","Explore Rebisi sounds, letters and pronunciation.","Aa"],["Greetings","Learn how people greet one another.","✦"],["Introducing Yourself","Names, introductions and meeting people.","☺"],["Numbers & Counting","Learn to count and use numbers.","№"],["Everyday Conversations","Useful expressions for daily life.","↔"],["Family & Culture","Family words and cultural vocabulary.","⌂"]];
+const demoQuestions=[
+ {q:"Demo 1: Which option is marked as the sample answer?",a:["Sample A","Sample B","Sample C","Sample D"],correct:1},
+ {q:"Demo 2: What happens when you choose the correct answer?",a:["You earn XP","The app closes","Your lesson deletes","Nothing"],correct:0},
+ {q:"Demo 3: How many options appear in this demo?",a:["Two","Three","Four","Six"],correct:2},
+ {q:"Demo 4: Are these sample words verified Rebisi vocabulary?",a:["Yes","No, they are only for testing","They are audio clips","They are translations"],correct:1},
+ {q:"Demo 5: Who will help verify real Rebisi content?",a:["A fluent Rebisi speaker","A random quiz","The phone","No one"],correct:0}
 ];
-let completed=JSON.parse(localStorage.getItem("rebisiCompleted")||"[]");
-let xp=Number(localStorage.getItem("rebisiXP")||"0");
-let streak=Number(localStorage.getItem("rebisiStreak")||"0");
-let current="";
-const list=document.getElementById("lessonList");
-function renderLessons(){
- list.innerHTML="";
- lessons.forEach((l,i)=>{
-  const done=completed.includes(l[0]);
-  const row=document.createElement("div");row.className="lesson";
-  row.innerHTML=`<div class="lesson-icon">${done?"✓":l[2]}</div><div class="lesson-copy"><strong>${i+1}. ${l[0]}</strong><small>${done?"Lesson completed":l[1]}</small></div><button class="open">${done?"Review":"Start"}</button>`;
-  row.querySelector("button").addEventListener("click",()=>openLesson(l[0],l[1]));
-  list.appendChild(row);
- });
- updateProgress();
-}
-function updateProgress(){
- const n=completed.length;
- document.getElementById("progressText").textContent=`${n} / 6`;
- document.getElementById("profileProgress").textContent=`${n} / 6`;
- document.getElementById("progressFill").style.width=(n/6*100)+"%";
- document.getElementById("xpCount").textContent=xp;
- document.getElementById("profileXP").textContent=xp+" XP earned";
- document.getElementById("streakCount").textContent=streak;
-}
-function showSection(id){
- ["home","lessonView","practice","culture","profile"].forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));
- document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
-}
-function openLesson(name,description){
- current=name;
- document.getElementById("lessonTitle").textContent=name;
- document.getElementById("lessonDescription").textContent=description;
- document.getElementById("completeBtn").textContent=completed.includes(name)?"Completed ✓":"Complete lesson · +10 XP";
- showSection("lessonView");
-}
-document.getElementById("backBtn").onclick=()=>showSection("home");
-document.getElementById("completeBtn").onclick=()=>{
- if(!completed.includes(current)){
-  completed.push(current);xp+=10;streak=Math.max(1,streak);
-  localStorage.setItem("rebisiCompleted",JSON.stringify(completed));
-  localStorage.setItem("rebisiXP",String(xp));
-  localStorage.setItem("rebisiStreak",String(streak));
- }
- updateProgress();
- document.getElementById("completeBtn").textContent="Completed ✓";
-};
+let completed=JSON.parse(localStorage.getItem("rebisiCompleted")||"[]"),xp=Number(localStorage.getItem("rebisiXP")||"0"),streak=Number(localStorage.getItem("rebisiStreak")||"0"),hearts=5,current="",qIndex=0,quizScore=0,answered=false;
+const $=id=>document.getElementById(id);
+function renderLessons(){const list=$("lessonList");list.innerHTML="";lessons.forEach((l,i)=>{const done=completed.includes(l[0]),row=document.createElement("div");row.className="lesson";row.innerHTML=`<div class="lesson-icon">${done?"✓":l[2]}</div><div class="lesson-copy"><strong>${i+1}. ${l[0]}</strong><small>${done?"Lesson completed":l[1]}</small></div><button class="open">${done?"Review":"Start"}</button>`;row.querySelector("button").onclick=()=>openLesson(l[0],l[1]);list.appendChild(row)});updateProgress()}
+function updateProgress(){let n=completed.length;$("progressText").textContent=`${n} / 6`;$("profileProgress").textContent=`${n} / 6`;$("progressFill").style.width=(n/6*100)+"%";$("xpCount").textContent=xp;$("profileXP").textContent=xp+" XP earned";$("streakCount").textContent=streak;$("heartCount").textContent=hearts}
+function save(){localStorage.setItem("rebisiCompleted",JSON.stringify(completed));localStorage.setItem("rebisiXP",String(xp));localStorage.setItem("rebisiStreak",String(streak))}
+function showSection(id){["home","lessonView","practice","quiz","culture","profile"].forEach(s=>$(s).classList.toggle("hidden",s!==id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id))}
+function openLesson(name,description){current=name;$("lessonTitle").textContent=name;$("lessonDescription").textContent=description;$("completeBtn").textContent=completed.includes(name)?"Completed ✓":"Complete lesson · +10 XP";showSection("lessonView")}
+$("backBtn").onclick=()=>showSection("home");$("completeBtn").onclick=()=>{if(!completed.includes(current)){completed.push(current);xp+=10;streak=Math.max(1,streak);save()}updateProgress();$("completeBtn").textContent="Completed ✓"};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showSection(b.dataset.tab));
-document.getElementById("resetBtn").onclick=()=>{
- if(confirm("Reset all saved lesson progress on this device?")){
-  completed=[];xp=0;streak=0;
-  localStorage.setItem("rebisiCompleted","[]");
-  localStorage.setItem("rebisiXP","0");
-  localStorage.setItem("rebisiStreak","0");
-  renderLessons();
- }
-};
-renderLessons();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+$("resetBtn").onclick=()=>{if(confirm("Reset all saved lesson progress on this device?")){completed=[];xp=0;streak=0;hearts=5;save();renderLessons()}};
+function beginQuiz(){qIndex=0;quizScore=0;hearts=5;updateProgress();renderQuestion();showSection("quiz")}
+function renderQuestion(){let q=demoQuestions[qIndex];answered=false;$("questionNumber").textContent=`QUESTION ${qIndex+1} OF ${demoQuestions.length}`;$("quizHearts").textContent=hearts;$("quizBar").style.width=(qIndex/demoQuestions.length*100)+"%";$("questionText").textContent=q.q;$("feedback").className="hidden";$("feedback").textContent="";$("nextQuestion").classList.add("hidden");let opts=$("options");opts.innerHTML="";q.a.forEach((choice,i)=>{let b=document.createElement("button");b.className="quiz-option";b.textContent=choice;b.onclick=()=>chooseAnswer(i,b);opts.appendChild(b)})}
+function chooseAnswer(i,button){if(answered)return;answered=true;let q=demoQuestions[qIndex],correct=i===q.correct;document.querySelectorAll(".quiz-option").forEach((b,index)=>{b.disabled=true;if(index===q.correct)b.classList.add("correct")});let feedback=$("feedback");feedback.classList.remove("hidden");if(correct){quizScore++;xp+=5;feedback.className="feedback good";feedback.textContent="Correct! +5 XP 🎉"}else{hearts=Math.max(0,hearts-1);button.classList.add("wrong");feedback.className="feedback bad";feedback.textContent="Not quite! The sample answer is "+q.a[q.correct]+"."}save();updateProgress();$("quizHearts").textContent=hearts;$("nextQuestion").textContent=qIndex===demoQuestions.length-1?"See results":"Continue";$("nextQuestion").classList.remove("hidden")}
+$("nextQuestion").onclick=()=>{if(qIndex<demoQuestions.length-1){qIndex++;renderQuestion()}else{showResults()}};
+function showResults(){$("questionNumber").textContent="DEMO COMPLETE";$("quizBar").style.width="100%";$("questionText").textContent=`You got ${quizScore} out of ${demoQuestions.length} correct!`;$("options").innerHTML="";$("feedback").className="feedback good";$("feedback").textContent="You earned "+(quizScore*5)+" XP. Real Rebisi questions will replace these demo questions after verification.";$("nextQuestion").textContent="Back to practice";$("nextQuestion").classList.remove("hidden");$("nextQuestion").onclick=()=>{showSection("practice");$("nextQuestion").onclick=()=>{}}}
+$("startQuiz").onclick=beginQuiz;$("exitQuiz").onclick=()=>showSection("practice");
+renderLessons();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>
